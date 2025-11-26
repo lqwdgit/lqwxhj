@@ -1,0 +1,17 @@
+proxies:
+  - name: "Singapore Node"
+    type: ss
+    server: 47.247.64.182
+    port: 8388
+    cipher: aes-256-gcm
+    password: "lqwaly579.."
+
+proxy-groups:
+  - name: "Auto"
+    type: select
+    proxies:
+      - "Singapore Node"
+
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,Auto
